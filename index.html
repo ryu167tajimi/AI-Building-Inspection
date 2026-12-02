@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0f172a">
-<title>AI庁舎点検 Ver.4.30</title>
+<title>AI庁舎点検 Ver.4.31</title>
 <style>
 *{box-sizing:border-box} body{margin:0;background:#f1f5f9;color:#0f172a;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 header{position:sticky;top:0;z-index:20;background:#0f172a;color:#fff;padding:13px 15px;display:flex;justify-content:space-between;align-items:center}
@@ -88,8 +88,8 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:rgba(0,0,0,.08);cur
 .zoomControls{grid-template-columns:minmax(120px,1fr) auto minmax(120px,1fr)!important}
 .zoomBtn{white-space:nowrap;font-size:14px!important;padding-left:8px!important;padding-right:8px!important}
 @media(max-width:420px){.zoomBtn{font-size:12px!important}.zoomControls{gap:5px!important}}
-</style></head><body>
-<header><b>🚒 AI庁舎点検</b><span class="ver">Ver.4.30</span></header><button type="button" id="homeBtn" class="homeFloat" aria-label="最初に戻る">🏠 最初に戻る</button><main>
+</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b3a66"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AI庁舎点検"><link rel="apple-touch-icon" href="icon-192.png"><style>.recentCompare{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.recentCompare img{width:100%;height:220px;object-fit:contain;background:#eef2f6;border-radius:9px}.recentPhoto{border:1px solid #dbe4ee;border-radius:12px;padding:8px;background:#f8fafc}.recentDate{text-align:center;font-weight:900;margin-bottom:6px}@media(max-width:520px){.recentCompare img{height:175px}}</style></head><body>
+<header><b>🚒 AI庁舎点検</b><span class="ver">Ver.4.31</span></header><button type="button" id="homeBtn" class="homeFloat" aria-label="最初に戻る">🏠 最初に戻る</button><main>
 
 <section id="welcome" class="screen active">
 <div class="card" style="min-height:70vh;display:flex;flex-direction:column;justify-content:center;text-align:center">
@@ -97,7 +97,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:rgba(0,0,0,.08);cur
 <h1 style="font-size:31px">笠原消防署<br>AI庁舎点検</h1>
 <p class="muted">写真で庁舎の変化を記録・確認します</p>
 <button id="welcomeStartBtn" class="primary" style="margin-top:24px;font-size:21px;padding:19px">▶ 点検を開始する</button>
-</div></section>
+<div class="card" style="margin-top:14px;border:2px solid #2563eb;text-align:left"><b>📱 スマホにアプリとして追加</b><p class="muted">ホーム画面から単独起動できます。</p><button type="button" id="installAppBtn" class="secondary" style="border-color:#2563eb;color:#1d4ed8">📲 アプリをインストール</button><div id="installHelp" class="muted" style="font-size:12px">Androidは上のボタン、iPhoneはSafariの共有→「ホーム画面に追加」を使用してください。</div></div></div></section>
 <section id="setup" class="screen">
 <div class="card"><h1>点検情報</h1>
 <div class="notice">点検情報を確認して開始してください。</div>
@@ -549,10 +549,11 @@ async function save(){
 }
 async function renderHistory(){
  const h=(await allHistory(key(area,pos))).reverse(),box=$("historyList");$("historyTitle").textContent=names[area]+"｜撮影位置 "+String(pos).padStart(2,"0")+"｜写真履歴";box.innerHTML="";
- if(!h.length)box.innerHTML='<div class="card">保存された写真履歴はありません。</div>';
- h.forEach((r,i)=>{const d=document.createElement("div");d.className="card";d.style.marginBottom="10px";const when=new Date(r.capturedAt).toLocaleString("ja-JP"),past=r.importBatch==="past-20260701";
- d.innerHTML="<b>"+(i===0?"最新":"過去")+(past?'　<span style="color:#7c3aed">📦 取込過去データ</span>':'')+"</b><p>点検日："+(r.inspectionDate||"記録なし")+"<br>点検者："+(r.inspector||"記録なし")+"<br>撮影日時："+when+"</p><img style='width:100%;border-radius:12px' src='"+URL.createObjectURL(r.blob)+"'>"+(i===0?"<button type='button' class='primary historyDiagnosisBtn'>📊 この位置の診断結果を見る</button>":"")+(past?"<button type='button' class='secondary deleteImportedPastBtn' style='border-color:#dc2626;color:#b91c1c'>🗑 この7月1日写真だけ削除</button>":"");
- const hb=d.querySelector(".historyDiagnosisBtn");if(hb)hb.onclick=showDiagnosis;const del=d.querySelector(".deleteImportedPastBtn");if(del)del.onclick=async()=>{if(!confirm("この地点の2026年7月1日写真だけを削除しますか？"))return;await deleteHistoryRecordById(r.id);const a=JSON.parse(localStorage.getItem("past20260701DeletedLocations")||"[]");if(!a.includes(r.location))a.push(r.location);localStorage.setItem("past20260701DeletedLocations",JSON.stringify(a));await renderHistory();await updatePreviousInspection()};box.appendChild(d)});show("history")}
+ if(!h.length){box.innerHTML='<div class="card">保存された写真履歴はありません。</div>';show("history");return}
+ const recent=h.slice(0,2),cmp=document.createElement("div");cmp.className="recentCompare";
+ recent.slice().reverse().forEach((r,i)=>{const d=document.createElement("div");d.className="recentPhoto";const label=recent.length>1?(i===0?"2番目に新しい写真":"一番新しい写真"):"一番新しい写真";d.innerHTML='<div class="recentDate">'+label+'<br>'+(r.inspectionDate||"記録なし")+'</div><img src="'+URL.createObjectURL(r.blob)+'">';cmp.appendChild(d)});box.appendChild(cmp);
+ const dg=document.createElement("button");dg.className="primary";dg.textContent="📊 この位置の診断結果を見る";dg.onclick=showDiagnosis;box.appendChild(dg);
+ if(h.length>2){const b=document.createElement("button");b.className="secondary";b.textContent="▼ さらに過去の写真を見る（"+(h.length-2)+"枚）";const w=document.createElement("div");w.style.display="none";h.slice(2).forEach(r=>{const d=document.createElement("div");d.className="card";d.style.marginTop="10px";const past=r.importBatch==="past-20260701";d.innerHTML='<b>過去 '+(r.inspectionDate||"記録なし")+(past?'　<span style="color:#7c3aed">📦 取込過去データ</span>':'')+'</b><img style="width:100%;border-radius:12px;margin-top:8px" src="'+URL.createObjectURL(r.blob)+'">'+(past?'<button type="button" class="secondary deleteImportedPastBtn" style="border-color:#dc2626;color:#b91c1c">🗑 この7月1日写真だけ削除</button>':'');const del=d.querySelector('.deleteImportedPastBtn');if(del)del.onclick=async()=>{if(!confirm('この地点の2026年7月1日写真だけを削除しますか？'))return;await deleteHistoryRecordById(r.id);const a=JSON.parse(localStorage.getItem('past20260701DeletedLocations')||'[]');if(!a.includes(r.location))a.push(r.location);localStorage.setItem('past20260701DeletedLocations',JSON.stringify(a));await renderHistory();await updatePreviousInspection()};w.appendChild(d)});b.onclick=()=>{const o=w.style.display==='block';w.style.display=o?'none':'block';b.textContent=(o?'▼':'▲')+' さらに過去の写真を見る（'+(h.length-2)+'枚）'};box.appendChild(b);box.appendChild(w)}show("history")}
 
 let audioCtx=null;
 function buttonSound(){
@@ -838,4 +839,4 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
   <div id="diagDirectBody"></div>
  </div>
 </div>
-</body></html>
+<script>let deferredInstallPrompt=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstallPrompt=e});document.addEventListener("click",async e=>{if(e.target&&e.target.id==="installAppBtn"){if(deferredInstallPrompt){deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null}else{document.getElementById("installHelp").innerHTML="iPhone：Safariの共有 →『ホーム画面に追加』<br>Android：Chromeのメニュー →『アプリをインストール』"}}});if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));</script></body></html>
