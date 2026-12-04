@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0f172a">
-<title>AI庁舎点検 Ver.4.53</title>
+<title>AI庁舎点検 Ver.4.54</title>
 <style>
 *{box-sizing:border-box} body{margin:0;background:#f1f5f9;color:#0f172a;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 header{position:sticky;top:0;z-index:20;background:#0f172a;color:#fff;padding:13px 15px;display:flex;justify-content:space-between;align-items:center}
@@ -91,7 +91,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:rgba(0,0,0,.08);cur
 
 .priorityHero{background:linear-gradient(135deg,#7f1d1d,#dc2626);color:#fff;border-radius:16px;padding:15px;margin:10px 0}.priorityList{display:grid;gap:10px}.priorityItem{background:#fff;border-radius:14px;padding:13px;border-left:7px solid #94a3b8;box-shadow:0 2px 9px #0001}.priorityItem.A{border-left-color:#dc2626}.priorityItem.B{border-left-color:#f97316}.priorityItem.C{border-left-color:#eab308}.priorityItem.D{border-left-color:#22c55e}.rankNo{font-size:22px;font-weight:900}.rankReason{font-size:13px;color:#475569;line-height:1.55}.rankMeta{font-weight:800;margin:4px 0}.priorityEmpty{background:#f8fafc;border:1px dashed #94a3b8;border-radius:12px;padding:18px;text-align:center;color:#64748b}.priorityTableWrap{overflow:auto;background:#fff;border-radius:14px;box-shadow:0 2px 9px #0001;margin:10px 0}.priorityTable{width:100%;border-collapse:collapse;min-width:850px;font-size:13px}.priorityTable th{background:#0f172a;color:#fff;padding:9px 7px;position:sticky;top:0}.priorityTable td{padding:9px 7px;border-bottom:1px solid #e2e8f0;vertical-align:top}.priorityTable tr.A td:first-child{border-left:6px solid #dc2626}.priorityTable tr.B td:first-child{border-left:6px solid #f97316}.priorityTable tr.C td:first-child{border-left:6px solid #eab308}.priorityTable tr.D td:first-child{border-left:6px solid #22c55e}.summaryGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}.sumCard{background:#fff;border-radius:12px;padding:10px;text-align:center;box-shadow:0 2px 8px #0001}.sumCard b{font-size:22px}.aiPlanBox{background:#f5f3ff;border:2px solid #7c3aed;border-radius:14px;padding:12px;margin:14px 0}.aiPlanBox textarea{width:100%;min-height:260px;font-size:12px;line-height:1.45}.detailToggle{width:100%;text-align:left;background:#fff;border:0;padding:0;color:inherit}.priorityJumpBtn{margin-top:10px;background:#2563eb;color:#fff;border:0;border-radius:10px;padding:10px 12px;font-size:14px;font-weight:800}.priorityLocBtn{background:none;border:0;padding:0;margin:0;width:auto;color:#1d4ed8;text-decoration:underline;font:inherit;font-weight:800;cursor:pointer}.priorityReturn{display:none;background:#eff6ff!important;color:#1d4ed8!important;border:2px solid #60a5fa!important}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b3a66"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AI庁舎点検"><link rel="apple-touch-icon" href="icon-192.png"><style>.recentCompare{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.recentCompare img{width:100%;height:220px;object-fit:contain;background:#eef2f6;border-radius:9px}.recentPhoto{border:1px solid #dbe4ee;border-radius:12px;padding:8px;background:#f8fafc}.recentDate{text-align:center;font-weight:900;margin-bottom:6px}@media(max-width:520px){.recentCompare img{height:175px}}</style></head><body>
-<header><b>🚒 AI庁舎点検</b><span class="ver">Ver.4.53</span></header><button type="button" id="homeBtn" class="homeFloat" aria-label="最初に戻る">🏠 最初に戻る</button><main>
+<header><b>🚒 AI庁舎点検</b><span class="ver">Ver.4.54</span></header><button type="button" id="homeBtn" class="homeFloat" aria-label="最初に戻る">🏠 最初に戻る</button><main>
 
 <section id="welcome" class="screen active">
 <div class="card" style="min-height:70vh;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:14px">
@@ -319,7 +319,7 @@ function show(id){
  scrollTo(0,0);
 }
 function goHome(){stop();if(previewURL){try{URL.revokeObjectURL(previewURL)}catch(e){}previewURL=null}capturedBlob=null;const r=$("review");if(r)r.style.display="none";show("welcome")}
-// Ver.4.53: navigation must never depend on IndexedDB readiness.
+// Ver.4.54: navigation must never depend on IndexedDB readiness.
 function openSetup447(){show("setup");setTimeout(()=>{if(!db)initializeStorageWithRetry().catch(()=>{})},0)}
 function openAreas447(){
  const d=$("inspectionDate")?.value,n1=$("inspectorSelect1")?.value,n2=$("inspectorSelect2")?.value;
@@ -442,16 +442,22 @@ async function loadDiagnosticIntoForm(){
 }
 
 function getAllDiagnostics438(){if(!db)return Promise.resolve([]);return new Promise((resolve,reject)=>{try{const r=db.transaction("diagnostics","readonly").objectStore("diagnostics").getAll();r.onsuccess=()=>resolve(r.result||[]);r.onerror=()=>reject(r.error)}catch(e){reject(e)}})}
-function priorityScore438(d){
- const level=Number(d.level||0),fall=Number(d.fallRisk||0),impact=Number(d.impactRisk||0);
- let score=level*20+fall*14+impact*12;
- if(d.change==="変化あり（悪化）")score+=24;if(d.change==="判定困難")score+=6;
- if(String(d.priority||"")==="A")score+=18;else if(String(d.priority||"")==="B")score+=10;else if(String(d.priority||"")==="C")score+=4;
- return score;
+function priorityText454(d){return [d.basis,d.repairType,d.staffRepair,d.levelText,d.priorityText].filter(Boolean).join(" ").toLowerCase()}
+function priorityBreakdown454(d){
+ const level=Number(d.level||0),fall=Number(d.fallRisk||0),impact=Number(d.impactRisk||0),t=priorityText454(d);
+ const has=(re)=>re.test(t);
+ let human=Math.min(30, fall*8+impact*5+(has(/人身|負傷|事故|落下.*人|職員.*危険|来庁者.*危険/)?10:0));
+ let damage=Math.min(25,(has(/落下|剥離|欠損|開口|脱落|浮き|破損|亀裂|ひび/)?12:0)+fall*5+(level>=4?5:0));
+ let worsen=d.change==="変化あり（悪化）"?20:(d.change==="変化なし"?0:(d.change==="判定困難"?1:2));
+ let operation=Math.min(15,impact*4+(has(/消防車|救急車|車両|出動|動線|業務|活動|庁舎機能/)?7:0));
+ let urgency=Math.min(10,(level>=5?10:level===4?8:level===3?5:level===2?2:0)+(String(d.priority||'')==='A'?3:String(d.priority||'')==='B'?2:0));
+ return {human,damage,worsen,operation,urgency,total:Math.min(100,human+damage+worsen+operation+urgency)};
 }
-function priorityClass438(score,d){if(Number(d.level)>=5||Number(d.fallRisk)>=3||score>=115)return "A";if(Number(d.level)>=4||Number(d.fallRisk)>=2||score>=82)return "B";if(Number(d.level)>=3||score>=55)return "C";return "D"}
+function priorityScore438(d){return priorityBreakdown454(d).total}
+function priorityClass438(score,d){if(score>=80||Number(d.level)>=5||Number(d.fallRisk)>=3)return "A";if(score>=60||Number(d.level)>=4)return "B";if(score>=35||Number(d.level)>=3)return "C";return "D"}
 function priorityLabel438(c){return c==="A"?"A：最優先":c==="B"?"B：優先対応":c==="C"?"C：計画修繕":"D：経過観察"}
-function priorityReason438(d){const a=[];if(Number(d.level)>=4)a.push("状態レベルが高い");if(d.change==="変化あり（悪化）")a.push("前回から悪化");if(Number(d.fallRisk)>=2)a.push("落下・事故リスク");if(Number(d.impactRisk)>=2)a.push("人・車両・業務への影響");if(d.change==="変化なし"&&Number(d.level)>=3)a.push("変化なしでも既存損傷あり");if(!a.length)a.push("現在の点検結果を総合評価");return a.join("／")}
+function priorityReason438(d){const b=d.breakdown||priorityBreakdown454(d),a=[];if(b.human>=15)a.push("人身事故リスクを重視");if(b.damage>=12)a.push("落下・剥離・欠損等の現存損傷");if(b.worsen>=15)a.push("前回からの悪化");if(b.operation>=8)a.push("消防車両・業務への影響");if(b.urgency>=8)a.push("状態レベル・緊急性が高い");if(d.change==="判定困難"&&a.length===0)a.push("判定困難のみでは上位化しない");if(!a.length)a.push("全地点を共通基準で相対評価");return a.join("／")}
+function priorityScoreDetail454(d){const b=d.breakdown||priorityBreakdown454(d);return `総合 ${b.total}/100点（人身 ${b.human}/30・損傷 ${b.damage}/25・悪化 ${b.worsen}/20・業務影響 ${b.operation}/15・緊急性 ${b.urgency}/10）`}
 function locName439(d){const loc=String(d.location||''),m=loc.match(/^(GARAGE|1F|2F|3F|RF)-(\d+)/);return m?((names[m[1]]||m[1])+"・撮影位置 "+m[2]):loc}
 function priorityLocationParts445(loc){const m=String(loc||"").match(/^(GARAGE|1F|2F|3F|RF)-(\d+)/);return m?{area:m[1],pos:Number(m[2])}:null}
 function openPriorityLocation445(loc){
@@ -472,18 +478,18 @@ function repairName439(d){const x=COST_PUBLIC_DATA[d.repairType];return x?x.name
 function timing439(c){return c==="A"?"早急に確認・対応":c==="B"?"早期対応":c==="C"?"計画修繕":"経過観察"}
 function buildPriorityPrompt439(rows){
  const data=rows.map((d,i)=>`${i+1}. ${locName439(d)}\n状態：${d.levelText||('Lv.'+(d.level||'－'))}\n前回比較：${d.change||'－'}\n登録優先度：${d.priorityText||d.priority||'－'}\n落下等リスク：${d.fallRisk||'－'}／人・車両・業務影響：${d.impactRisk||'－'}\n修繕種類：${repairName439(d)}\n職員修繕可否：${d.staffRepair||'－'}\n判定根拠：${d.basis||'－'}\n本体修繕：${d.baseCost||'－'}／高所等：${d.accessCost||'－'}／諸経費：${d.miscCost||'－'}／総額概算：${d.totalCost||'－'}`).join('\n\n');
- return `【笠原消防署 AI庁舎点検・補修優先順位分析】\n以下はWebアプリに保存された点検結果です。庁舎全体を横断して、補修優先順位を再評価してください。\n\n重要：\n・「変化なし＝安全」としない。既存損傷の危険性を別に評価する。\n・人の印象だけで悪化を断定せず、写真比較結果を尊重する。\n・AIだけで修繕実施を決定せず、職員の最終判断を支援する。\n・金額は業者見積、実績、公表単価等の根拠を優先し、根拠が弱い場合は「参考概算」または「見積取得必要」と明記する。\n\n必ず最初に表を作成し、列は「順位／場所／危険度／前回比較／優先度／修繕内容／概算金額／対応時期／順位の主な理由」とする。\n続けて各順位の詳細表を作成し、「事故リスク、人への影響、消防車両への影響、業務継続への影響、応急措置、職員施工可否、専門業者必要性、修繕方法、金額根拠」を示す。\n最後に「最優先・早期補修・計画修繕・経過観察」の4区分と、同一業者・足場等を共通化できる「一括補修候補」を提案する。\n\n【点検データ】\n${data||'保存された診断結果なし'}`;
+ return `【笠原消防署 AI庁舎点検・補修優先順位分析】\n以下はWebアプリに保存された点検結果です。庁舎全体を横断して、補修優先順位を相対評価してください。人身事故・落下等の現存損傷・悪化・消防業務への影響を重視し、判定困難という理由だけで上位にしないでください。\n\n重要：\n・「変化なし＝安全」としない。既存損傷の危険性を別に評価する。\n・人の印象だけで悪化を断定せず、写真比較結果を尊重する。\n・AIだけで修繕実施を決定せず、職員の最終判断を支援する。\n・金額は業者見積、実績、公表単価等の根拠を優先し、根拠が弱い場合は「参考概算」または「見積取得必要」と明記する。\n\n必ず最初に表を作成し、列は「順位／場所／危険度／前回比較／優先度／修繕内容／概算金額／対応時期／順位の主な理由」とする。\n続けて各順位の詳細表を作成し、「事故リスク、人への影響、消防車両への影響、業務継続への影響、応急措置、職員施工可否、専門業者必要性、修繕方法、金額根拠」を示す。\n最後に「最優先・早期補修・計画修繕・経過観察」の4区分と、同一業者・足場等を共通化できる「一括補修候補」を提案する。\n\n【点検データ】\n${data||'保存された診断結果なし'}`;
 }
 async function renderRepairPriority438(){
  stop();show("repairPriority");const box=$("repairPriorityList"),sum=$("prioritySummary"),tbl=$("priorityPlanTable"),cards=$("prioritySummaryCards");box.innerHTML='<div class="priorityEmpty">集計しています…</div>';
  let all=[];try{if(!db)await openDB();all=await getAllDiagnostics438()}catch(e){box.innerHTML='<div class="priorityEmpty">診断結果を読み込めませんでした。</div>';return}
- const rows=all.map(d=>{const score=priorityScore438(d),cls=priorityClass438(score,d);return {...d,score,cls}}).filter(d=>d.cls!=="D"||Number(d.level)>=2).sort((a,b)=>b.score-a.score);
+ const rows=all.map(d=>{const breakdown=priorityBreakdown454(d),score=breakdown.total,cls=priorityClass438(score,d);return {...d,breakdown,score,cls}}).filter(d=>d.cls!=="D"||Number(d.level)>=2).sort((a,b)=>b.score-a.score);
  const counts={A:0,B:0,C:0,D:0};rows.forEach(d=>counts[d.cls]++);
  sum.textContent='補修・経過確認候補 '+rows.length+'地点（診断結果が保存された地点から集計）';
  cards.innerHTML=`<div class="sumCard"><span>🔴 最優先</span><br><b>${counts.A}</b>箇所</div><div class="sumCard"><span>🟠 早期</span><br><b>${counts.B}</b>箇所</div><div class="sumCard"><span>🟡 計画修繕</span><br><b>${counts.C}</b>箇所</div><div class="sumCard"><span>🟢 経過観察</span><br><b>${counts.D}</b>箇所</div>`;
  if(!rows.length){tbl.innerHTML='<div class="priorityEmpty">修繕計画表を作成する診断結果がありません。</div>';box.innerHTML='<div class="priorityEmpty">補修候補はまだありません。各地点で診断結果を保存すると、ここに自動集約されます。</div>';$("priorityAiPrompt").value=buildPriorityPrompt439([]);return}
- tbl.innerHTML='<table class="priorityTable"><thead><tr><th>順位</th><th>場所</th><th>危険度</th><th>前回比較</th><th>優先度</th><th>修繕内容</th><th>概算金額</th><th>対応時期</th></tr></thead><tbody>'+rows.map((d,i)=>`<tr class="${d.cls}"><td><b>${i+1}位</b></td><td><button type="button" class="priorityLocBtn" data-priority-location="${escAttr445(d.location)}">📷 ${locName439(d)}</button></td><td>${d.levelText||('Lv.'+(d.level||'－'))}</td><td>${d.change||'－'}</td><td><b>${priorityLabel438(d.cls)}</b></td><td>${repairName439(d)}</td><td><b>${d.totalCost||'見積取得必要'}</b></td><td>${timing439(d.cls)}</td></tr>`).join('')+'</tbody></table>';
- box.innerHTML=rows.map((d,i)=>`<div class="priorityItem ${d.cls}"><div class="rankNo">${i+1}位　${priorityLabel438(d.cls)}</div><div class="rankMeta">${locName439(d)}　｜　${d.levelText||('Lv.'+(d.level||'－'))}</div><div class="rankReason"><b>順位の理由：</b>${priorityReason438(d)}<br><b>前回から：</b>${d.change||'－'}<br><b>推奨修繕：</b>${repairName439(d)}<br><b>職員修繕：</b>${d.staffRepair||'要確認'}<br><b>本体修繕：</b>${d.baseCost||'－'}　<b>高所等：</b>${d.accessCost||'－'}<br><b>諸経費：</b>${d.miscCost||'－'}<br><b>総額概算：</b>${d.totalCost||'見積取得必要'}<br><b>推奨対応時期：</b>${timing439(d.cls)}<br><b>判定根拠：</b>${d.basis||'－'}</div><button type="button" class="priorityJumpBtn" data-priority-location="${escAttr445(d.location)}">📷 この点検場所・写真を確認する</button></div>`).join('');
+ tbl.innerHTML='<table class="priorityTable"><thead><tr><th>順位</th><th>場所</th><th>総合点</th><th>危険度</th><th>前回比較</th><th>優先度</th><th>修繕内容</th><th>概算金額</th><th>対応時期</th></tr></thead><tbody>'+rows.map((d,i)=>`<tr class="${d.cls}"><td><b>${i+1}位</b></td><td><button type="button" class="priorityLocBtn" data-priority-location="${escAttr445(d.location)}">📷 ${locName439(d)}</button></td><td><b>${d.score}/100</b></td><td>${d.levelText||('Lv.'+(d.level||'－'))}</td><td>${d.change||'－'}</td><td><b>${priorityLabel438(d.cls)}</b></td><td>${repairName439(d)}</td><td><b>${d.totalCost||'見積取得必要'}</b></td><td>${timing439(d.cls)}</td></tr>`).join('')+'</tbody></table>';
+ box.innerHTML=rows.map((d,i)=>`<div class="priorityItem ${d.cls}"><div class="rankNo">${i+1}位　${priorityLabel438(d.cls)}</div><div class="rankMeta">${locName439(d)}　｜　${d.levelText||('Lv.'+(d.level||'－'))}</div><div class="rankReason"><b>総合評価：</b>${priorityScoreDetail454(d)}<br><b>順位の理由：</b>${priorityReason438(d)}<br><b>前回から：</b>${d.change||'－'}<br><b>推奨修繕：</b>${repairName439(d)}<br><b>職員修繕：</b>${d.staffRepair||'要確認'}<br><b>本体修繕：</b>${d.baseCost||'－'}　<b>高所等：</b>${d.accessCost||'－'}<br><b>諸経費：</b>${d.miscCost||'－'}<br><b>総額概算：</b>${d.totalCost||'見積取得必要'}<br><b>推奨対応時期：</b>${timing439(d.cls)}<br><b>判定根拠：</b>${d.basis||'－'}</div><button type="button" class="priorityJumpBtn" data-priority-location="${escAttr445(d.location)}">📷 この点検場所・写真を確認する</button></div>`).join('');
  $("priorityAiPrompt").value=buildPriorityPrompt439(rows);
 }
 
@@ -843,7 +849,7 @@ async function initializeStorageWithRetry(){
 }
 initializeStorageWithRetry();
 })();
-// Ver.4.53 fallback navigation: remains active even if optional feature initialization fails.
+// Ver.4.54 fallback navigation: remains active even if optional feature initialization fails.
 document.addEventListener("click",function(e){
  const w=e.target.closest&&e.target.closest("#welcomeStartBtn");if(w){e.preventDefault();if(typeof openSetup447==="function")openSetup447();return}
  const st=e.target.closest&&e.target.closest("#startBtn");if(st){e.preventDefault();if(typeof openAreas447==="function")openAreas447();return}
@@ -1007,7 +1013,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
  </div>
 </div>
 <script>let deferredInstallPrompt=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstallPrompt=e});document.addEventListener("click",async e=>{if(e.target&&e.target.id==="installAppBtn"){if(deferredInstallPrompt){deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null}else{document.getElementById("installHelp").innerHTML="iPhone：Safariの共有 →『ホーム画面に追加』<br>Android：Chromeのメニュー →『アプリをインストール』"}}});if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));</script><script>
-// Ver.4.53 emergency-safe navigation: completely independent from IndexedDB and app initialization.
+// Ver.4.54 emergency-safe navigation: completely independent from IndexedDB and app initialization.
 (function(){
  function safeShow449(id){
   document.querySelectorAll('.screen').forEach(function(el){el.classList.remove('active')});
