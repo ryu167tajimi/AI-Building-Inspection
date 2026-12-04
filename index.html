@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0f172a">
-<title>AI庁舎点検 Ver.4.50</title>
+<title>AI庁舎点検 Ver.4.51</title>
 <style>
 *{box-sizing:border-box} body{margin:0;background:#f1f5f9;color:#0f172a;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 header{position:sticky;top:0;z-index:20;background:#0f172a;color:#fff;padding:13px 15px;display:flex;justify-content:space-between;align-items:center}
@@ -91,7 +91,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:rgba(0,0,0,.08);cur
 
 .priorityHero{background:linear-gradient(135deg,#7f1d1d,#dc2626);color:#fff;border-radius:16px;padding:15px;margin:10px 0}.priorityList{display:grid;gap:10px}.priorityItem{background:#fff;border-radius:14px;padding:13px;border-left:7px solid #94a3b8;box-shadow:0 2px 9px #0001}.priorityItem.A{border-left-color:#dc2626}.priorityItem.B{border-left-color:#f97316}.priorityItem.C{border-left-color:#eab308}.priorityItem.D{border-left-color:#22c55e}.rankNo{font-size:22px;font-weight:900}.rankReason{font-size:13px;color:#475569;line-height:1.55}.rankMeta{font-weight:800;margin:4px 0}.priorityEmpty{background:#f8fafc;border:1px dashed #94a3b8;border-radius:12px;padding:18px;text-align:center;color:#64748b}.priorityTableWrap{overflow:auto;background:#fff;border-radius:14px;box-shadow:0 2px 9px #0001;margin:10px 0}.priorityTable{width:100%;border-collapse:collapse;min-width:850px;font-size:13px}.priorityTable th{background:#0f172a;color:#fff;padding:9px 7px;position:sticky;top:0}.priorityTable td{padding:9px 7px;border-bottom:1px solid #e2e8f0;vertical-align:top}.priorityTable tr.A td:first-child{border-left:6px solid #dc2626}.priorityTable tr.B td:first-child{border-left:6px solid #f97316}.priorityTable tr.C td:first-child{border-left:6px solid #eab308}.priorityTable tr.D td:first-child{border-left:6px solid #22c55e}.summaryGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}.sumCard{background:#fff;border-radius:12px;padding:10px;text-align:center;box-shadow:0 2px 8px #0001}.sumCard b{font-size:22px}.aiPlanBox{background:#f5f3ff;border:2px solid #7c3aed;border-radius:14px;padding:12px;margin:14px 0}.aiPlanBox textarea{width:100%;min-height:260px;font-size:12px;line-height:1.45}.detailToggle{width:100%;text-align:left;background:#fff;border:0;padding:0;color:inherit}.priorityJumpBtn{margin-top:10px;background:#2563eb;color:#fff;border:0;border-radius:10px;padding:10px 12px;font-size:14px;font-weight:800}.priorityLocBtn{background:none;border:0;padding:0;margin:0;width:auto;color:#1d4ed8;text-decoration:underline;font:inherit;font-weight:800;cursor:pointer}.priorityReturn{display:none;background:#eff6ff!important;color:#1d4ed8!important;border:2px solid #60a5fa!important}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b3a66"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AI庁舎点検"><link rel="apple-touch-icon" href="icon-192.png"><style>.recentCompare{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.recentCompare img{width:100%;height:220px;object-fit:contain;background:#eef2f6;border-radius:9px}.recentPhoto{border:1px solid #dbe4ee;border-radius:12px;padding:8px;background:#f8fafc}.recentDate{text-align:center;font-weight:900;margin-bottom:6px}@media(max-width:520px){.recentCompare img{height:175px}}</style></head><body>
-<header><b>🚒 AI庁舎点検</b><span class="ver">Ver.4.50</span></header><button type="button" id="homeBtn" class="homeFloat" aria-label="最初に戻る">🏠 最初に戻る</button><main>
+<header><b>🚒 AI庁舎点検</b><span class="ver">Ver.4.51</span></header><button type="button" id="homeBtn" class="homeFloat" aria-label="最初に戻る">🏠 最初に戻る</button><main>
 
 <section id="welcome" class="screen active">
 <div class="card" style="min-height:70vh;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:14px">
@@ -319,7 +319,7 @@ function show(id){
  scrollTo(0,0);
 }
 function goHome(){stop();if(previewURL){try{URL.revokeObjectURL(previewURL)}catch(e){}previewURL=null}capturedBlob=null;const r=$("review");if(r)r.style.display="none";show("welcome")}
-// Ver.4.50: navigation must never depend on IndexedDB readiness.
+// Ver.4.51: navigation must never depend on IndexedDB readiness.
 function openSetup447(){show("setup");setTimeout(()=>{if(!db)initializeStorageWithRetry().catch(()=>{})},0)}
 function openAreas447(){
  const d=$("inspectionDate")?.value,n1=$("inspectorSelect1")?.value,n2=$("inspectorSelect2")?.value;
@@ -521,9 +521,9 @@ async function openCapture(p){
  const pb=$("backToPriorityBtn");if(pb)pb.style.display=cameFromRepairPriority?"block":"none";
  pos=p;capturedBlob=null;$("review").style.display="none";$("capTitle").textContent=names[area]+"｜撮影位置 "+String(pos).padStart(2,"0");
  let rec=null;try{rec=await getPhoto(key(area,pos))}catch(e){}window.previousInspectionRecord=rec;
- if(rec){if(previewURL)URL.revokeObjectURL(previewURL);previewURL=urlFor(rec.blob);$("overlay").src=previewURL;$("overlay").style.display="block";$("opacityWrap").style.display="block";$("previousPhotoDate").textContent="前回点検日："+(rec.inspectionDate||"記録なし");$("guide").textContent="前回："+(rec.inspectionDate||"記録なし")+"／点検者："+(rec.inspector||"記録なし")+"。半透明写真に構図を合わせて撮影してください。"}
- else{$("overlay").removeAttribute("src");$("overlay").style.display="none";$("opacityWrap").style.display="none";$("previousPhotoDate").textContent="前回点検日：記録なし";$("guide").textContent="初回撮影です。この写真が次回から前回写真になります。"}
- $("status").textContent="① カメラを起動してください。";$("camBtn").style.display="block";$("shotBtn").style.display="none";try{await loadDiagnosticIntoForm()}catch(e){}show("capture")
+ if(rec){if(previewURL)URL.revokeObjectURL(previewURL);previewURL=urlFor(rec.blob);$("overlay").src=previewURL;$("overlay").style.display="block";$("overlay").style.opacity="1";$("opacityWrap").style.display="none";$("previousPhotoDate").textContent="最新写真："+(rec.inspectionDate||"記録なし");$("guide").textContent="この撮影位置の一番新しい保存写真です。確認してから新しく撮影できます。";$("status").textContent="📷 最新写真を表示しています。";$("camBtn").textContent="📷 新しく撮影する"}
+ else{$("overlay").removeAttribute("src");$("overlay").style.display="none";$("opacityWrap").style.display="none";$("previousPhotoDate").textContent="最新写真：記録なし";$("guide").textContent="この撮影位置には保存写真がありません。新しく撮影してください。";$("status").textContent="① カメラを起動してください。";$("camBtn").textContent="📷 カメラを起動"}
+ $("camBtn").style.display="block";$("shotBtn").style.display="none";try{await loadDiagnosticIntoForm()}catch(e){}show("capture")
 }
 
 
@@ -619,6 +619,7 @@ async function useWideCamera(){
  }
 }
 async function camera(){
+ if($("overlay")?.getAttribute("src")){ $("overlay").style.opacity=String((Number($("opacity")?.value||42))/100); $("opacityWrap").style.display="block"; $("guide").textContent="最新保存写真を半透明で重ねています。構図を合わせて撮影してください。"; }
  stop();$("status").textContent="カメラを起動しています…";
  if(!isSecureContext){$("status").textContent="⚠ HTTPS環境で開いてください。";return}
  let last;
@@ -793,7 +794,7 @@ async function initializeStorageWithRetry(){
 }
 initializeStorageWithRetry();
 })();
-// Ver.4.50 fallback navigation: remains active even if optional feature initialization fails.
+// Ver.4.51 fallback navigation: remains active even if optional feature initialization fails.
 document.addEventListener("click",function(e){
  const w=e.target.closest&&e.target.closest("#welcomeStartBtn");if(w){e.preventDefault();if(typeof openSetup447==="function")openSetup447();return}
  const st=e.target.closest&&e.target.closest("#startBtn");if(st){e.preventDefault();if(typeof openAreas447==="function")openAreas447();return}
@@ -957,7 +958,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
  </div>
 </div>
 <script>let deferredInstallPrompt=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstallPrompt=e});document.addEventListener("click",async e=>{if(e.target&&e.target.id==="installAppBtn"){if(deferredInstallPrompt){deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null}else{document.getElementById("installHelp").innerHTML="iPhone：Safariの共有 →『ホーム画面に追加』<br>Android：Chromeのメニュー →『アプリをインストール』"}}});if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));</script><script>
-// Ver.4.50 emergency-safe navigation: completely independent from IndexedDB and app initialization.
+// Ver.4.51 emergency-safe navigation: completely independent from IndexedDB and app initialization.
 (function(){
  function safeShow449(id){
   document.querySelectorAll('.screen').forEach(function(el){el.classList.remove('active')});
