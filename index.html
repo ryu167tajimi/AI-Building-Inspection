@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0f172a">
-<title>AI庁舎点検 Ver.4.46</title>
+<title>AI庁舎点検 Ver.4.47</title>
 <style>
 *{box-sizing:border-box} body{margin:0;background:#f1f5f9;color:#0f172a;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 header{position:sticky;top:0;z-index:20;background:#0f172a;color:#fff;padding:13px 15px;display:flex;justify-content:space-between;align-items:center}
@@ -91,7 +91,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:rgba(0,0,0,.08);cur
 
 .priorityHero{background:linear-gradient(135deg,#7f1d1d,#dc2626);color:#fff;border-radius:16px;padding:15px;margin:10px 0}.priorityList{display:grid;gap:10px}.priorityItem{background:#fff;border-radius:14px;padding:13px;border-left:7px solid #94a3b8;box-shadow:0 2px 9px #0001}.priorityItem.A{border-left-color:#dc2626}.priorityItem.B{border-left-color:#f97316}.priorityItem.C{border-left-color:#eab308}.priorityItem.D{border-left-color:#22c55e}.rankNo{font-size:22px;font-weight:900}.rankReason{font-size:13px;color:#475569;line-height:1.55}.rankMeta{font-weight:800;margin:4px 0}.priorityEmpty{background:#f8fafc;border:1px dashed #94a3b8;border-radius:12px;padding:18px;text-align:center;color:#64748b}.priorityTableWrap{overflow:auto;background:#fff;border-radius:14px;box-shadow:0 2px 9px #0001;margin:10px 0}.priorityTable{width:100%;border-collapse:collapse;min-width:850px;font-size:13px}.priorityTable th{background:#0f172a;color:#fff;padding:9px 7px;position:sticky;top:0}.priorityTable td{padding:9px 7px;border-bottom:1px solid #e2e8f0;vertical-align:top}.priorityTable tr.A td:first-child{border-left:6px solid #dc2626}.priorityTable tr.B td:first-child{border-left:6px solid #f97316}.priorityTable tr.C td:first-child{border-left:6px solid #eab308}.priorityTable tr.D td:first-child{border-left:6px solid #22c55e}.summaryGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}.sumCard{background:#fff;border-radius:12px;padding:10px;text-align:center;box-shadow:0 2px 8px #0001}.sumCard b{font-size:22px}.aiPlanBox{background:#f5f3ff;border:2px solid #7c3aed;border-radius:14px;padding:12px;margin:14px 0}.aiPlanBox textarea{width:100%;min-height:260px;font-size:12px;line-height:1.45}.detailToggle{width:100%;text-align:left;background:#fff;border:0;padding:0;color:inherit}.priorityJumpBtn{margin-top:10px;background:#2563eb;color:#fff;border:0;border-radius:10px;padding:10px 12px;font-size:14px;font-weight:800}.priorityLocBtn{background:none;border:0;padding:0;margin:0;width:auto;color:#1d4ed8;text-decoration:underline;font:inherit;font-weight:800;cursor:pointer}.priorityReturn{display:none;background:#eff6ff!important;color:#1d4ed8!important;border:2px solid #60a5fa!important}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b3a66"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AI庁舎点検"><link rel="apple-touch-icon" href="icon-192.png"><style>.recentCompare{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.recentCompare img{width:100%;height:220px;object-fit:contain;background:#eef2f6;border-radius:9px}.recentPhoto{border:1px solid #dbe4ee;border-radius:12px;padding:8px;background:#f8fafc}.recentDate{text-align:center;font-weight:900;margin-bottom:6px}@media(max-width:520px){.recentCompare img{height:175px}}</style></head><body>
-<header><b>🚒 AI庁舎点検</b><span class="ver">Ver.4.46</span></header><button type="button" id="homeBtn" class="homeFloat" aria-label="最初に戻る">🏠 最初に戻る</button><main>
+<header><b>🚒 AI庁舎点検</b><span class="ver">Ver.4.47</span></header><button type="button" id="homeBtn" class="homeFloat" aria-label="最初に戻る">🏠 最初に戻る</button><main>
 
 <section id="welcome" class="screen active">
 <div class="card" style="min-height:70vh;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:14px">
@@ -319,6 +319,19 @@ function show(id){
  scrollTo(0,0);
 }
 function goHome(){stop();if(previewURL){try{URL.revokeObjectURL(previewURL)}catch(e){}previewURL=null}capturedBlob=null;const r=$("review");if(r)r.style.display="none";show("welcome")}
+// Ver.4.47: navigation must never depend on IndexedDB readiness.
+function openSetup447(){show("setup");setTimeout(()=>{if(!db)initializeStorageWithRetry().catch(()=>{})},0)}
+function openAreas447(){
+ const d=$("inspectionDate")?.value,n1=$("inspectorSelect1")?.value,n2=$("inspectorSelect2")?.value;
+ if(!d){alert("点検日を入力してください。");return false}
+ if(!n1){alert("点検者①を選択してください。");return false}
+ window.currentInspectionDate=d;window.currentInspector=n2?n1+"・"+n2:n1;
+ const st=$("inspectionSaveStatus");if(st)st.textContent="未保存";
+ try{localStorage.setItem("kasaharaInspector1",n1);localStorage.setItem("kasaharaInspector2",n2)}catch(e){}
+ show("areas");
+ if($("mapView"))$("mapView").style.display="block";if($("listView"))$("listView").style.display="none";
+ return true;
+}
 function key(a,p){return a+"-"+String(p).padStart(2,"0")}
 function b64ToBlob(b64,mime){const bin=atob(b64),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);return new Blob([u8],{type:mime||"image/jpeg"})}
 async function seedPast20260701(){
@@ -647,7 +660,7 @@ function buttonSound(){
  }catch(e){}
 }
 document.addEventListener("click",e=>{if(e.target.closest("button"))buttonSound()});
-$("welcomeStartBtn").onclick=()=>{show("setup");if(!db)initializeStorageWithRetry()};$("backWelcome").onclick=goHome;$("homeBtn").onclick=goHome;
+$("welcomeStartBtn").onclick=openSetup447;$("backWelcome").onclick=goHome;$("homeBtn").onclick=goHome;
 function inspectorOptions(selected,second=false){
  const a=["大山　竜也","山田　常晶","長谷川　豊"];
  localStorage.setItem("kasaharaInspectors",JSON.stringify(a));
@@ -669,16 +682,7 @@ function addInspector(){
 }
 async function updatePreviousInspection(){try{const all=await new Promise((ok,no)=>{const r=db.transaction("history","readonly").objectStore("history").getAll();r.onsuccess=()=>ok(r.result||[]);r.onerror=()=>no(r.error)});const cur=$("inspectionDate").value,dates=[...new Set(all.map(x=>x.inspectionDate).filter(Boolean))].sort();const prev=dates.filter(x=>x<cur).pop()||"";$("previousInspection").textContent="前回点検日："+(prev||"記録なし")}catch(e){$("previousInspection").textContent="前回点検日：記録なし"}}
 $("addInspectorBtn").onclick=addInspector;$("inspectionDate").onchange=updatePreviousInspection;
-$("startBtn").onclick=()=>{
- const d=$("inspectionDate").value,n1=$("inspectorSelect1").value,n2=$("inspectorSelect2").value;
- if(!d){alert("点検日を入力してください。");return}if(!n1){alert("点検者①を選択してください。");return}
- window.currentInspectionDate=d;window.currentInspector=n2?n1+"・"+n2:n1;$("inspectionSaveStatus").textContent="未保存";
- localStorage.setItem("kasaharaInspector1",n1);
- localStorage.setItem("kasaharaInspector2",n2);
- show("areas");
- if($("mapView"))$("mapView").style.display="block";
- if($("listView"))$("listView").style.display="none";
-};
+$("startBtn").onclick=openAreas447;
 $("mapViewBtn").onclick=()=>{$("mapView").style.display="block";$("listView").style.display="none";$("mapViewBtn").className="primary";$("listViewBtn").className="secondary";$("listViewBtn").style.marginTop="0"};
 $("listViewBtn").onclick=()=>{$("mapView").style.display="none";$("listView").style.display="block";$("listViewBtn").className="primary";$("mapViewBtn").className="secondary";$("mapViewBtn").style.marginTop="0"};
 
@@ -774,6 +778,11 @@ async function initializeStorageWithRetry(){
 }
 initializeStorageWithRetry();
 })();
+// Ver.4.47 fallback navigation: remains active even if optional feature initialization fails.
+document.addEventListener("click",function(e){
+ const w=e.target.closest&&e.target.closest("#welcomeStartBtn");if(w){e.preventDefault();if(typeof openSetup447==="function")openSetup447();return}
+ const st=e.target.closest&&e.target.closest("#startBtn");if(st){e.preventDefault();if(typeof openAreas447==="function")openAreas447();return}
+},true);
 
 document.addEventListener("click",function(e){
  const b=e.target.closest&&e.target.closest("#diagnosisBtn,.historyDiagnosisBtn");
