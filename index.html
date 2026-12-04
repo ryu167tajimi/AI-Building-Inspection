@@ -434,7 +434,7 @@ function priorityLabel438(c){return c==="A"?"A：最優先":c==="B"?"B：優先�
 function priorityReason438(d){const a=[];if(Number(d.level)>=4)a.push("状態レベルが高い");if(d.change==="変化あり（悪化）")a.push("前回から悪化");if(Number(d.fallRisk)>=2)a.push("落下・事故リスク");if(Number(d.impactRisk)>=2)a.push("人・車両・業務への影響");if(d.change==="変化なし"&&Number(d.level)>=3)a.push("変化なしでも既存損傷あり");if(!a.length)a.push("現在の点検結果を総合評価");return a.join("／")}
 function locName439(d){const loc=String(d.location||''),m=loc.match(/^(GARAGE|1F|2F|3F|RF)-(\d+)/);return m?((names[m[1]]||m[1])+"・撮影位置 "+m[2]):loc}
 function priorityLocationParts445(loc){const m=String(loc||"").match(/^(GARAGE|1F|2F|3F|RF)-(\d+)/);return m?{area:m[1],pos:Number(m[2])}:null}
-async function openPriorityLocation445(loc){const x=priorityLocationParts445(loc);if(!x){alert("点検場所を開けませんでした。");return}cameFromRepairPriority=true;area=x.area;await openCapture(x.pos);const b=$("backToPriorityBtn");if(b)b.style.display="block"}
+function openPriorityLocation445(loc){const x=priorityLocationParts445(loc);if(!x){alert("点検場所を開けませんでした。");return}cameFromRepairPriority=true;area=x.area;openCapture(x.pos);const b=$("backToPriorityBtn");if(b)b.style.display="block"}
 function escAttr445(v){return String(v||"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function repairName439(d){const x=COST_PUBLIC_DATA[d.repairType];return x?x.name:(d.repairType||"要確認")}
 function timing439(c){return c==="A"?"早急に確認・対応":c==="B"?"早期対応":c==="C"?"計画修繕":"経過観察"}
@@ -517,14 +517,31 @@ async function renderPositions(){
  
 }
 async function openCapture(p){
- try{await selectWideBeforeCamera()}catch(e){}
  const pb=$("backToPriorityBtn");if(pb)pb.style.display=cameFromRepairPriority?"block":"none";
  pos=p;capturedBlob=null;$("review").style.display="none";$("capTitle").textContent=names[area]+"｜撮影位置 "+String(pos).padStart(2,"0");
- let rec=null;try{rec=await getPhoto(key(area,pos))}catch(e){}window.previousInspectionRecord=rec;
- if(rec){if(previewURL)URL.revokeObjectURL(previewURL);previewURL=urlFor(rec.blob);$("overlay").src=previewURL;$("overlay").style.display="block";$("overlay").style.opacity="1";$("opacityWrap").style.display="none";$("previousPhotoDate").textContent="最新写真："+(rec.inspectionDate||"記録なし");$("guide").textContent="この撮影位置の一番新しい保存写真です。確認してから新しく撮影できます。";$("status").textContent="📷 最新写真を表示しています。";$("camBtn").textContent="📷 新しく撮影する"}
- else{$("overlay").removeAttribute("src");$("overlay").style.display="none";$("opacityWrap").style.display="none";$("previousPhotoDate").textContent="最新写真：記録なし";$("guide").textContent="この撮影位置には保存写真がありません。新しく撮影してください。";$("status").textContent="① カメラを起動してください。";$("camBtn").textContent="📷 カメラを起動"}
- $("camBtn").style.display="block";$("shotBtn").style.display="none";try{await loadDiagnosticIntoForm()}catch(e){}show("capture")
+ $("overlay").removeAttribute("src");$("overlay").style.display="none";$("opacityWrap").style.display="none";
+ $("previousPhotoDate").textContent="最新写真を読み込み中…";$("guide").textContent="保存されている一番新しい写真を確認しています。";
+ $("status").textContent="最新写真を確認してから、新しく撮影できます。";$("camBtn").style.display="block";$("camBtn").textContent="📷 新しく撮影する";$("shotBtn").style.display="none";
+ show("capture");
+ let rec=null;
+ try{rec=await getPhoto(key(area,pos))}catch(e){}
+ // DBが一時利用できない場合は、アプリ内蔵の11/21写真を表示用フォールバックにする。
+ if(!rec){
+   try{
+    const x=PAST_20261121.filter(v=>v.area===area&&Number(v.position)===Number(pos)).slice(-1)[0];
+    if(x)rec={blob:b64ToBlob(x.b64,x.mime),inspectionDate:"2026-11-21",inspector:"11月21日点検記録",embeddedFallback:true};
+   }catch(e){}
+ }
+ window.previousInspectionRecord=rec;
+ if(rec){
+   if(previewURL)URL.revokeObjectURL(previewURL);previewURL=urlFor(rec.blob);$("overlay").src=previewURL;$("overlay").style.display="block";$("overlay").style.opacity="1";$("opacityWrap").style.display="block";
+   $("previousPhotoDate").textContent="最新写真："+(rec.inspectionDate||"記録なし");$("guide").textContent="最新写真を表示しています。『新しく撮影する』を押すと、この写真を基準に構図を合わせて撮影できます。";
+ }else{
+   $("previousPhotoDate").textContent="前回点検日：記録なし";$("guide").textContent="この撮影位置には保存写真がありません。新しく撮影してください。";
+ }
+ try{await loadDiagnosticIntoForm()}catch(e){}
 }
+
 
 
 const COST_PUBLIC_DATA={
@@ -619,7 +636,6 @@ async function useWideCamera(){
  }
 }
 async function camera(){
- if($("overlay")?.getAttribute("src")){ $("overlay").style.opacity=String((Number($("opacity")?.value||42))/100); $("opacityWrap").style.display="block"; $("guide").textContent="最新保存写真を半透明で重ねています。構図を合わせて撮影してください。"; }
  stop();$("status").textContent="カメラを起動しています…";
  if(!isSecureContext){$("status").textContent="⚠ HTTPS環境で開いてください。";return}
  let last;
