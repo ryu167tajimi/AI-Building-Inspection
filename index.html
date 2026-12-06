@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0f172a">
-<title>AI庁舎点検 Ver.4.53</title>
+<title>AI庁舎点検 Ver.4.51</title>
 <style>
 *{box-sizing:border-box} body{margin:0;background:#f1f5f9;color:#0f172a;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 header{position:sticky;top:0;z-index:20;background:#0f172a;color:#fff;padding:13px 15px;display:flex;justify-content:space-between;align-items:center}
@@ -91,7 +91,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:rgba(0,0,0,.08);cur
 
 .priorityHero{background:linear-gradient(135deg,#7f1d1d,#dc2626);color:#fff;border-radius:16px;padding:15px;margin:10px 0}.priorityList{display:grid;gap:10px}.priorityItem{background:#fff;border-radius:14px;padding:13px;border-left:7px solid #94a3b8;box-shadow:0 2px 9px #0001}.priorityItem.A{border-left-color:#dc2626}.priorityItem.B{border-left-color:#f97316}.priorityItem.C{border-left-color:#eab308}.priorityItem.D{border-left-color:#22c55e}.rankNo{font-size:22px;font-weight:900}.rankReason{font-size:13px;color:#475569;line-height:1.55}.rankMeta{font-weight:800;margin:4px 0}.priorityEmpty{background:#f8fafc;border:1px dashed #94a3b8;border-radius:12px;padding:18px;text-align:center;color:#64748b}.priorityTableWrap{overflow:auto;background:#fff;border-radius:14px;box-shadow:0 2px 9px #0001;margin:10px 0}.priorityTable{width:100%;border-collapse:collapse;min-width:850px;font-size:13px}.priorityTable th{background:#0f172a;color:#fff;padding:9px 7px;position:sticky;top:0}.priorityTable td{padding:9px 7px;border-bottom:1px solid #e2e8f0;vertical-align:top}.priorityTable tr.A td:first-child{border-left:6px solid #dc2626}.priorityTable tr.B td:first-child{border-left:6px solid #f97316}.priorityTable tr.C td:first-child{border-left:6px solid #eab308}.priorityTable tr.D td:first-child{border-left:6px solid #22c55e}.summaryGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}.sumCard{background:#fff;border-radius:12px;padding:10px;text-align:center;box-shadow:0 2px 8px #0001}.sumCard b{font-size:22px}.aiPlanBox{background:#f5f3ff;border:2px solid #7c3aed;border-radius:14px;padding:12px;margin:14px 0}.aiPlanBox textarea{width:100%;min-height:260px;font-size:12px;line-height:1.45}.detailToggle{width:100%;text-align:left;background:#fff;border:0;padding:0;color:inherit}.priorityJumpBtn{margin-top:10px;background:#2563eb;color:#fff;border:0;border-radius:10px;padding:10px 12px;font-size:14px;font-weight:800}.priorityLocBtn{background:none;border:0;padding:0;margin:0;width:auto;color:#1d4ed8;text-decoration:underline;font:inherit;font-weight:800;cursor:pointer}.priorityReturn{display:none;background:#eff6ff!important;color:#1d4ed8!important;border:2px solid #60a5fa!important}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b3a66"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AI庁舎点検"><link rel="apple-touch-icon" href="icon-192.png"><style>.recentCompare{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.recentCompare img{width:100%;height:220px;object-fit:contain;background:#eef2f6;border-radius:9px}.recentPhoto{border:1px solid #dbe4ee;border-radius:12px;padding:8px;background:#f8fafc}.recentDate{text-align:center;font-weight:900;margin-bottom:6px}@media(max-width:520px){.recentCompare img{height:175px}}</style></head><body>
-<header><b>🚒 AI庁舎点検</b><span class="ver">Ver.4.53</span></header><button type="button" id="homeBtn" class="homeFloat" aria-label="最初に戻る">🏠 最初に戻る</button><main>
+<header><b>🚒 AI庁舎点検</b><span class="ver">Ver.4.51</span></header><button type="button" id="homeBtn" class="homeFloat" aria-label="最初に戻る">🏠 最初に戻る</button><main>
 
 <section id="welcome" class="screen active">
 <div class="card" style="min-height:70vh;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:14px">
@@ -319,7 +319,7 @@ function show(id){
  scrollTo(0,0);
 }
 function goHome(){stop();if(previewURL){try{URL.revokeObjectURL(previewURL)}catch(e){}previewURL=null}capturedBlob=null;const r=$("review");if(r)r.style.display="none";show("welcome")}
-// Ver.4.53: navigation must never depend on IndexedDB readiness.
+// Ver.4.51: navigation must never depend on IndexedDB readiness.
 function openSetup447(){show("setup");setTimeout(()=>{if(!db)initializeStorageWithRetry().catch(()=>{})},0)}
 function openAreas447(){
  const d=$("inspectionDate")?.value,n1=$("inspectorSelect1")?.value,n2=$("inspectorSelect2")?.value;
@@ -371,26 +371,6 @@ async function seedPast20261121(){
  ins.put({id:"2026-11-21",date:"2026-11-21",inspector1:"既存点検記録",inspector2:"",inspectors:"既存点検記録",savedAt:"2026-11-21T10:30:00+09:00",photoCount:PAST_20261121.length,photos:PAST_20261121.map(x=>({area:x.area,position:x.position,inspector:"既存点検記録"})),source:"11月21日常点検結果状況（写真）(2).xlsx",importedPast:true,importBatch:"past-20261121"});
  }
  return new Promise((res,rej)=>{tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});
-}
-async function restorePre1121Photos(){
- const db=await openDB();
- const deletedPhotos=new Set(JSON.parse(localStorage.getItem('deletedSeedPhotos')||'[]'));
- const tx=db.transaction(['history','inspections'],'readwrite'),hs=tx.objectStore('history'),ins=tx.objectStore('inspections');
- const all=await reqP(hs.getAll());
- const exact=new Set(all.map(r=>(r.location||'')+'|'+(r.inspectionDate||'')));
- let added7=0,added10=0;
- PAST_20260701.forEach((x,i)=>{const loc=x.area+'-'+String(x.position).padStart(2,'0'),fp=loc+'|2026-07-01';if(!exact.has(fp)&&!deletedPhotos.has(fp)){hs.add({location:loc,blob:b64ToBlob(x.b64,x.mime),inspectionDate:'2026-07-01',inspector:'過去点検記録',capturedAt:'2026-07-01T09:'+String(Math.floor(i/60)).padStart(2,'0')+':'+String(i%60).padStart(2,'0')+'+09:00',source:'令和8年7月1日の日常点検結果状況（写真）.xlsx',importedPast:true,importBatch:'past-20260701'});added7++;}});
- BASELINE_20261025.forEach((x,i)=>{const loc=x.area+'-'+String(x.position).padStart(2,'0'),fp=loc+'|2026-10-25';if(!exact.has(fp)&&!deletedPhotos.has(fp)){hs.add({location:loc,blob:b64ToBlob(x.b64,x.mime),inspectionDate:'2026-10-25',inspector:'既存点検記録',capturedAt:'2026-10-25T09:'+String(Math.floor(i/60)).padStart(2,'0')+':'+String(i%60).padStart(2,'0')+'+09:00',source:'10月25日常点検結果状況（写真）.xlsx',baseline:true});added10++;}});
- if(added7)ins.put({id:'2026-07-01',date:'2026-07-01',inspector1:'過去点検記録',inspector2:'',inspectors:'過去点検記録',savedAt:'2026-07-01T10:00:00+09:00',photoCount:PAST_20260701.length,photos:PAST_20260701.map(x=>({area:x.area,position:x.position,inspector:'過去点検記録'})),source:'令和8年7月1日の日常点検結果状況（写真）.xlsx',importedPast:true,importBatch:'past-20260701'});
- if(added10)ins.put({id:'2026-10-25',date:'2026-10-25',inspector1:'既存点検記録',inspector2:'',inspectors:'既存点検記録',savedAt:'2026-10-25T10:00:00+09:00',photoCount:BASELINE_20261025.length,photos:BASELINE_20261025.map(x=>({area:x.area,position:x.position,inspector:'既存点検記録'})),source:'10月25日常点検結果状況（写真）.xlsx',baseline:true});
- await txDone(tx);
-}
-async function removeImported1121Photos(){
- const db=await openDB();const tx=db.transaction(['history','inspections'],'readwrite'),hs=tx.objectStore('history'),ins=tx.objectStore('inspections');
- const all=await reqP(hs.getAll());
- all.filter(r=>r.importBatch==='past-20261121'||String(r.source||'').includes('11月21日常点検結果状況')).forEach(r=>hs.delete(r.id));
- const rec=await reqP(ins.get('2026-11-21'));if(rec&&(rec.importBatch==='past-20261121'||String(rec.source||'').includes('11月21日常点検結果状況')))ins.delete('2026-11-21');
- await txDone(tx);
 }
 async function seedBaseline20261025(){
  if(!db)return;
@@ -454,19 +434,7 @@ function priorityLabel438(c){return c==="A"?"A：最優先":c==="B"?"B：優先�
 function priorityReason438(d){const a=[];if(Number(d.level)>=4)a.push("状態レベルが高い");if(d.change==="変化あり（悪化）")a.push("前回から悪化");if(Number(d.fallRisk)>=2)a.push("落下・事故リスク");if(Number(d.impactRisk)>=2)a.push("人・車両・業務への影響");if(d.change==="変化なし"&&Number(d.level)>=3)a.push("変化なしでも既存損傷あり");if(!a.length)a.push("現在の点検結果を総合評価");return a.join("／")}
 function locName439(d){const loc=String(d.location||''),m=loc.match(/^(GARAGE|1F|2F|3F|RF)-(\d+)/);return m?((names[m[1]]||m[1])+"・撮影位置 "+m[2]):loc}
 function priorityLocationParts445(loc){const m=String(loc||"").match(/^(GARAGE|1F|2F|3F|RF)-(\d+)/);return m?{area:m[1],pos:Number(m[2])}:null}
-function openPriorityLocation445(loc){
- const x=priorityLocationParts445(loc);
- if(!x){alert("点検場所を開けませんでした。");return false;}
- cameFromRepairPriority=true;
- area=x.area; pos=x.pos;
- // 優先順位からの移動はDBを待たず、目的地点を即表示する
- Promise.resolve().then(()=>openCapture(x.pos)).catch(()=>{
-   $("capTitle").textContent=(names[x.area]||x.area)+"｜撮影位置 "+String(x.pos).padStart(2,"0");
-   show("capture");
- });
- const b=$("backToPriorityBtn");if(b)b.style.display="block";
- return false;
-}
+function openPriorityLocation445(loc){const x=priorityLocationParts445(loc);if(!x){alert("点検場所を開けませんでした。");return}cameFromRepairPriority=true;area=x.area;openCapture(x.pos);const b=$("backToPriorityBtn");if(b)b.style.display="block"}
 function escAttr445(v){return String(v||"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function repairName439(d){const x=COST_PUBLIC_DATA[d.repairType];return x?x.name:(d.repairType||"要確認")}
 function timing439(c){return c==="A"?"早急に確認・対応":c==="B"?"早期対応":c==="C"?"計画修繕":"経過観察"}
@@ -482,8 +450,8 @@ async function renderRepairPriority438(){
  sum.textContent='補修・経過確認候補 '+rows.length+'地点（診断結果が保存された地点から集計）';
  cards.innerHTML=`<div class="sumCard"><span>🔴 最優先</span><br><b>${counts.A}</b>箇所</div><div class="sumCard"><span>🟠 早期</span><br><b>${counts.B}</b>箇所</div><div class="sumCard"><span>🟡 計画修繕</span><br><b>${counts.C}</b>箇所</div><div class="sumCard"><span>🟢 経過観察</span><br><b>${counts.D}</b>箇所</div>`;
  if(!rows.length){tbl.innerHTML='<div class="priorityEmpty">修繕計画表を作成する診断結果がありません。</div>';box.innerHTML='<div class="priorityEmpty">補修候補はまだありません。各地点で診断結果を保存すると、ここに自動集約されます。</div>';$("priorityAiPrompt").value=buildPriorityPrompt439([]);return}
- tbl.innerHTML='<table class="priorityTable"><thead><tr><th>順位</th><th>場所</th><th>危険度</th><th>前回比較</th><th>優先度</th><th>修繕内容</th><th>概算金額</th><th>対応時期</th></tr></thead><tbody>'+rows.map((d,i)=>`<tr class="${d.cls}"><td><b>${i+1}位</b></td><td><button type="button" class="priorityLocBtn" data-priority-location="${escAttr445(d.location)}">📷 ${locName439(d)}</button></td><td>${d.levelText||('Lv.'+(d.level||'－'))}</td><td>${d.change||'－'}</td><td><b>${priorityLabel438(d.cls)}</b></td><td>${repairName439(d)}</td><td><b>${d.totalCost||'見積取得必要'}</b></td><td>${timing439(d.cls)}</td></tr>`).join('')+'</tbody></table>';
- box.innerHTML=rows.map((d,i)=>`<div class="priorityItem ${d.cls}"><div class="rankNo">${i+1}位　${priorityLabel438(d.cls)}</div><div class="rankMeta">${locName439(d)}　｜　${d.levelText||('Lv.'+(d.level||'－'))}</div><div class="rankReason"><b>順位の理由：</b>${priorityReason438(d)}<br><b>前回から：</b>${d.change||'－'}<br><b>推奨修繕：</b>${repairName439(d)}<br><b>職員修繕：</b>${d.staffRepair||'要確認'}<br><b>本体修繕：</b>${d.baseCost||'－'}　<b>高所等：</b>${d.accessCost||'－'}<br><b>諸経費：</b>${d.miscCost||'－'}<br><b>総額概算：</b>${d.totalCost||'見積取得必要'}<br><b>推奨対応時期：</b>${timing439(d.cls)}<br><b>判定根拠：</b>${d.basis||'－'}</div><button type="button" class="priorityJumpBtn" data-priority-location="${escAttr445(d.location)}">📷 この点検場所・写真を確認する</button></div>`).join('');
+ tbl.innerHTML='<table class="priorityTable"><thead><tr><th>順位</th><th>場所</th><th>危険度</th><th>前回比較</th><th>優先度</th><th>修繕内容</th><th>概算金額</th><th>対応時期</th></tr></thead><tbody>'+rows.map((d,i)=>`<tr class="${d.cls}"><td><b>${i+1}位</b></td><td><button type="button" class="priorityLocBtn" onclick="openPriorityLocation445(\'${escAttr445(d.location)}\')">📷 ${locName439(d)}</button></td><td>${d.levelText||('Lv.'+(d.level||'－'))}</td><td>${d.change||'－'}</td><td><b>${priorityLabel438(d.cls)}</b></td><td>${repairName439(d)}</td><td><b>${d.totalCost||'見積取得必要'}</b></td><td>${timing439(d.cls)}</td></tr>`).join('')+'</tbody></table>';
+ box.innerHTML=rows.map((d,i)=>`<div class="priorityItem ${d.cls}"><div class="rankNo">${i+1}位　${priorityLabel438(d.cls)}</div><div class="rankMeta">${locName439(d)}　｜　${d.levelText||('Lv.'+(d.level||'－'))}</div><div class="rankReason"><b>順位の理由：</b>${priorityReason438(d)}<br><b>前回から：</b>${d.change||'－'}<br><b>推奨修繕：</b>${repairName439(d)}<br><b>職員修繕：</b>${d.staffRepair||'要確認'}<br><b>本体修繕：</b>${d.baseCost||'－'}　<b>高所等：</b>${d.accessCost||'－'}<br><b>諸経費：</b>${d.miscCost||'－'}<br><b>総額概算：</b>${d.totalCost||'見積取得必要'}<br><b>推奨対応時期：</b>${timing439(d.cls)}<br><b>判定根拠：</b>${d.basis||'－'}</div><button type="button" class="priorityJumpBtn" onclick="openPriorityLocation445(\'${escAttr445(d.location)}\')">📷 この点検場所・写真を確認する</button></div>`).join('');
  $("priorityAiPrompt").value=buildPriorityPrompt439(rows);
 }
 
@@ -561,7 +529,7 @@ async function openCapture(p){
  if(!rec){
    try{
     const x=PAST_20261121.filter(v=>v.area===area&&Number(v.position)===Number(pos)).slice(-1)[0];
-    
+    if(x)rec={blob:b64ToBlob(x.b64,x.mime),inspectionDate:"2026-11-21",inspector:"11月21日点検記録",embeddedFallback:true};
    }catch(e){}
  }
  window.previousInspectionRecord=rec;
@@ -788,7 +756,6 @@ async function saveInspectionRecord(status="complete"){
   }
  }catch(e){alert("点検記録を保存できませんでした。")}
 }
-document.addEventListener("click",(ev)=>{const btn=ev.target.closest("[data-priority-location]");if(!btn)return;ev.preventDefault();ev.stopPropagation();openPriorityLocation445(btn.getAttribute("data-priority-location"));});
 if($("repairPriorityBtn"))$("repairPriorityBtn").onclick=renderRepairPriority438;if($("refreshPriorityBtn"))$("refreshPriorityBtn").onclick=renderRepairPriority438;if($("backPriorityAreas"))$("backPriorityAreas").onclick=()=>show("areas");if($("copyPriorityPromptBtn"))$("copyPriorityPromptBtn").onclick=async()=>{const t=$("priorityAiPrompt").value;try{await navigator.clipboard.writeText(t);alert("優先順位分析プロンプトをコピーしました。")}catch(e){$("priorityAiPrompt").select()}};if($("openPriorityChatGptBtn"))$("openPriorityChatGptBtn").onclick=()=>{const t=$("priorityAiPrompt").value;navigator.clipboard?.writeText(t).catch(()=>{});window.open("https://chatgpt.com/","_blank","noopener")};
 document.querySelectorAll("[data-area]").forEach(b=>b.onclick=()=>{area=b.dataset.area;renderPositions()});
 $("backAreas").onclick=()=>show("areas");$("backPositions").onclick=()=>{stop();cameFromRepairPriority=false;renderPositions()};if($("backToPriorityBtn"))$("backToPriorityBtn").onclick=()=>{stop();cameFromRepairPriority=false;renderRepairPriority438()};
@@ -832,7 +799,7 @@ async function initializeStorageWithRetry(){
  for(let attempt=1;attempt<=3;attempt++){
   try{
    await openDB();
-   await restorePre1121Photos();await removeImported1121Photos();await updatePreviousInspection();
+   await seedPast20260701();await seedBaseline20261025();await seedPast20261121();await migrate1F20261121V448();await updatePreviousInspection();
    document.body.classList.remove("storageUnavailable");
    return true;
   }catch(e){lastError=e;db=null;await new Promise(r=>setTimeout(r,250*attempt));}
@@ -843,7 +810,7 @@ async function initializeStorageWithRetry(){
 }
 initializeStorageWithRetry();
 })();
-// Ver.4.53 fallback navigation: remains active even if optional feature initialization fails.
+// Ver.4.51 fallback navigation: remains active even if optional feature initialization fails.
 document.addEventListener("click",function(e){
  const w=e.target.closest&&e.target.closest("#welcomeStartBtn");if(w){e.preventDefault();if(typeof openSetup447==="function")openSetup447();return}
  const st=e.target.closest&&e.target.closest("#startBtn");if(st){e.preventDefault();if(typeof openAreas447==="function")openAreas447();return}
@@ -1007,7 +974,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
  </div>
 </div>
 <script>let deferredInstallPrompt=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstallPrompt=e});document.addEventListener("click",async e=>{if(e.target&&e.target.id==="installAppBtn"){if(deferredInstallPrompt){deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null}else{document.getElementById("installHelp").innerHTML="iPhone：Safariの共有 →『ホーム画面に追加』<br>Android：Chromeのメニュー →『アプリをインストール』"}}});if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));</script><script>
-// Ver.4.53 emergency-safe navigation: completely independent from IndexedDB and app initialization.
+// Ver.4.51 emergency-safe navigation: completely independent from IndexedDB and app initialization.
 (function(){
  function safeShow449(id){
   document.querySelectorAll('.screen').forEach(function(el){el.classList.remove('active')});
